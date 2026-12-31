@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@overpunch/sanity-search-and-delete.svg)](https://www.npmjs.com/package/@overpunch/sanity-search-and-delete)
 [![license](https://img.shields.io/npm/l/@overpunch/sanity-search-and-delete.svg)](#license)
-[![Sanity Studio v3–v6](https://img.shields.io/badge/Sanity%20Studio-v3%20%E2%80%93%20v6-f03e2f.svg)](https://www.sanity.io/)
+[![Sanity Studio v6–v7](https://img.shields.io/badge/Sanity%20Studio-v6%20%E2%80%93%20v7-f03e2f.svg)](https://www.sanity.io/)
 
 A flexible search and delete utility for Sanity Studio that enables bulk content management with comprehensive safety features. Works with any document type and provides powerful search capabilities.
 
@@ -224,22 +224,21 @@ For advanced users, enable custom GROQ queries:
 ## Requirements
 
 This package declares the following peer dependencies — **one build supports Sanity
-Studio v3, v4, v5 and v6**:
+Studio v6 (6.27 or later) and v7**:
 
 | Peer | Declared range | Meaning |
 |------|----------------|---------|
-| `sanity` | `>=3 <7` | Studio v3 through v6 |
-| `@sanity/ui` | `>=2 <5` | v2, v3, v4 — see the note below, `<5` is **not** a mistake |
-| `@sanity/icons` | `>=2 <6` | v2 through v5 |
-| `react` | `^18.0.0 \|\| ^19.0.0` | React 18 or 19 |
+| `sanity` | `^6.27.0 \|\| ^7.0.0` | Studio v6.27 or later, and v7 |
+| `react` | `^19.2.2` | React 19.2.2 or later |
+| `react-dom` | `^19.2.2` | React DOM 19.2.2 or later |
 
-> **`@sanity/ui` is capped below v5 on purpose.** Studio v6 ships **`@sanity/ui` v4**,
-> not v5, so `>=2 <5` is the correct range for a v6 Studio. It reads like a bug at a
-> glance; it isn't.
+`@sanity/ui` (`^4.4.16`) and `@sanity/icons` (`^5.4.1`) are regular dependencies, on the
+majors Studio v6 and v7 ship, so they dedupe with the Studio's own copies. The package
+is ESM only and needs Node.js 22.12 or later.
 
-### How one build spans four Studio majors
+### Why it imports through a compat layer
 
-Two upstream breaking changes make naive imports fail across these majors:
+Two upstream breaking changes make naive root imports fail:
 
 - **`@sanity/ui` v4** moved `Tooltip`, `Menu`, `MenuButton`, `MenuItem`, `Code`,
   `Popover`, `Autocomplete`, `Toast` and `useToast` out of the package root and into
@@ -271,7 +270,8 @@ component and icon routes through
 [`@overpunch/sanity-ui-compat`](https://www.npmjs.com/package/@overpunch/sanity-ui-compat),
 which resolves the *installed* namespace at runtime and picks the right root-or-subpath
 location per major. That indirection — not a version-matrix build — is what makes a
-single artifact work on v3 through v6.
+single artifact work with whichever `@sanity/ui` 4 and `@sanity/icons` 5 release the
+Studio resolves.
 
 > **Unlike its sibling tools, this package does _not_ bundle the compat layer.** Its
 > build marks `@overpunch/*` as external, so `dist/index.js` keeps a real runtime
@@ -282,10 +282,9 @@ single artifact work on v3 through v6.
 
 ### Verification status
 
-v3–v6 support rests on the declared peer ranges, green builds, and use in **three
-in-house Liiift Studio Studios**. It has **not** been exercised broadly in a running
-Sanity 6 Studio beyond those. Treat v6 as supported-and-believed-good rather than
-extensively field-tested, and please file an issue if you hit a gap.
+v6 and v7 support rests on the declared peer ranges, green builds, and use in a
+running Studio on 6.27 and 7.1. It has **not** been field-tested broadly beyond that,
+so please file an issue if you hit a gap.
 
 ### TypeScript
 
@@ -339,7 +338,7 @@ the next publish.
 ## Part of the Liiift Sanity Tools suite
 
 One of a family of Sanity Studio utilities by [Liiift Studio](https://overpunch.ca), all
-sharing the same v3–v6 compat approach:
+sharing the same compat approach:
 
 | Package | Does |
 |---|---|
