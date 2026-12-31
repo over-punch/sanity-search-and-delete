@@ -310,12 +310,16 @@ export const SearchAndDelete: React.FC<SearchAndDeleteProps> = ({
 
           {/* Custom Query Option */}
           <Stack space={2}>
-            <Checkbox
-              checked={useCustomQuery}
-              onChange={(event) => setUseCustomQuery(event.currentTarget.checked)}
-            >
-              Use custom GROQ query
-            </Checkbox>
+            <Flex align="center" gap={2}>
+              <Checkbox
+                id="use-custom-groq-query"
+                checked={useCustomQuery}
+                onChange={(event) => setUseCustomQuery(event.currentTarget.checked)}
+              />
+              <Text size={1}>
+                <label htmlFor="use-custom-groq-query">Use custom GROQ query</label>
+              </Text>
+            </Flex>
             
             {useCustomQuery && (
               <TextInput
